@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║   ЛЕНДИНГ: КОНДИТЕР ЕЛЕНА — БУГУЛЬМА               ║
+     ║   Как редактировать:                                ║
+     ║   1. Текст — ищите нужный блок по комментарию       ║
+     ║   2. Цвета — меняйте в секции :root {}              ║
+     ║   3. Товары — каждый товар в блоке <!-- ТОВАР -->   ║
+     ║   4. Контакты — секция <!-- КОНТАКТЫ -->            ║
+     ╚══════════════════════════════════════════════════════╝ -->
+
+<title>bugulma-disert — Кондитер Елена, торты на заказ</title>
+
+<!-- ═══════════════════════════════════════
+     ШРИФТЫ (менять здесь если нужны другие)
+     ═══════════════════════════════════════ -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   ЦВЕТА — меняйте значения после двоеточия
+   ═══════════════════════════════════════════════════ */
+:root {
+  --bg-dark:        #0f0a06;        /* Основной тёмный фон */
+  --bg-card:        #1a1008;        /* Фон карточек */
+  --bg-card-hover:  #221508;        /* Фон карточки при наведении */
+  --gold:           #e8a838;        /* Золотой акцент */
+  --gold-light:     #f5c96a;        /* Светлый золотой */
+  --gold-dim:       rgba(232,168,56,0.15); /* Прозрачный золотой */
+  --cream:          #fdf6e8;        /* Кремовый текст */
+  --text-muted:     rgba(253,246,232,0.55); /* Приглушённый текст */
+  --border:         rgba(232,168,56,0.2);   /* Граница */
+  --border-hover:   rgba(232,168,56,0.6);   /* Граница при наведении */
+
+  /* РАЗМЕРЫ ШРИФТОВ */
+  --font-hero:   clamp(3rem, 7vw, 6.5rem);
+  --font-h2:     clamp(2rem, 4vw, 3rem);
+  --font-h3:     1.35rem;
+  --font-body:   0.85rem;
+  --font-small:  0.7rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-dark);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ───────────────────────────────────────────
+   АНИМИРОВАННЫЙ ФОН — частицы и свечение
+   ─────────────────────────────────────────── */
+.bg-canvas {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.bg-glow {
+  position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.18;
+}
+.glow-1 { width: 700px; height: 700px; background: #c8720a; top: -200px; left: -150px; animation: drift1 18s ease-in-out infinite; }
+.glow-2 { width: 500px; height: 500px; background: #8b2a00; bottom: 10%; right: -100px; animation: drift2 22s ease-in-out infinite; }
+.glow-3 { width: 400px; height: 400px; background: #d4940a; top: 40%; left: 30%; animation: drift3 16s ease-in-out infinite; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(80px,60px) scale(1.1)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-60px,-40px) scale(1.15)} }
+@keyframes drift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-70px) scale(0.9)} }
+
+/* Зернистость поверх */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* Всё содержимое поверх фона */
+nav, section, footer { position: relative; z-index: 2; }
+
+/* ═══════════════════════════════════════
+   НАВИГАЦИЯ
+   ═══════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5vw;
+  background: rgba(15,10,6,0.82);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 600;
+  color: var(--gold-light); letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.nav-brand span { display: block; font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: var(--font-small); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.4rem; border: 1px solid var(--gold);
+  color: var(--gold); text-decoration: none;
+  font-size: var(--font-small); letter-spacing: 0.18em; text-transform: uppercase;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--bg-dark); }
+
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 5vw;
+  gap: 4rem;
+  padding-top: 5rem;
+}
+
+.hero-content { padding: 3rem 0; }
+
+/* ── ИЗМЕНИТЬ: Подзаголовок ── */
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: var(--font-small); letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.8rem;
+  opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
+}
+.hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+
+/* ── ИЗМЕНИТЬ: Главный заголовок ── */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--font-hero); font-weight: 400; line-height: 1.05;
+  color: var(--cream); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s;
+}
+.hero-title .accent { font-style: italic; color: var(--gold-light); display: block; }
+
+/* ── ИЗМЕНИТЬ: Описание под заголовком ── */
+.hero-desc {
+  font-size: 0.9rem; line-height: 1.9; color: var(--text-muted);
+  max-width: 440px; margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s;
+}
+
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.75s;
+}
+.chip {
+  padding: 0.35rem 1rem; border: 1px solid var(--border);
+  font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 1.5rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.9s;
+}
+.btn-primary {
+  padding: 0.9rem 2.4rem; background: var(--gold); color: var(--bg-dark);
+  text-decoration: none; font-size: var(--font-small); letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 500; transition: all 0.3s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-link {
+  font-size: var(--font-small); letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); text-decoration: none;
+  border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: all 0.3s;
+}
+.btn-link:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ── Правая колонка hero: фото кондитера ── */
+.hero-photo-wrap {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  opacity: 0; animation: fadeIn 1.2s ease forwards 0.5s;
+}
+.hero-photo-ring {
+  position: absolute; width: 105%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--border); animation: spin-slow 25s linear infinite;
+}
+.hero-photo-ring-2 {
+  position: absolute; width: 92%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px dashed rgba(232,168,56,0.2); animation: spin-slow 18s linear infinite reverse;
+}
+
+/* ── ИЗМЕНИТЬ: Фото кондитера — замените URL src ── */
+.hero-photo {
+  width: min(380px, 80%); aspect-ratio: 3/4; object-fit: cover; object-position: top;
+  display: block; position: relative; z-index: 1;
+  box-shadow: 0 0 80px rgba(232,168,56,0.12), 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.hero-photo-badge {
+  position: absolute; bottom: 2rem; right: -1rem; z-index: 2;
+  background: var(--gold); color: var(--bg-dark);
+  padding: 1rem 1.5rem; font-family: 'Playfair Display', serif;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+.hero-photo-badge .num { font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
+.hero-photo-badge .lbl { font-size: 0.6rem; letter-spacing: 0.1em; font-family: 'Inter', sans-serif; }
+
+/* ═══════════════════════════════════════
+   БЕГУЩАЯ СТРОКА
+   ═══════════════════════════════════════ */
+.ticker {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0; overflow: hidden;
+  background: rgba(232,168,56,0.04);
+}
+.ticker-track { display: flex; white-space: nowrap; animation: ticker 28s linear infinite; }
+.ticker-item {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1rem; padding: 0 2rem; color: var(--text-muted); flex-shrink: 0;
+}
+.ticker-sep { color: var(--gold); margin: 0 0.3rem; }
+
+/* ═══════════════════════════════════════
+   О КОНДИТЕРЕ
+   ═══════════════════════════════════════ */
+.about {
+  padding: 8rem 5vw;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 7rem; align-items: center;
+  max-width: 1300px; margin: 0 auto;
+}
+.about-img-col { position: relative; }
+
+/* ── ИЗМЕНИТЬ: Фото в секции "О нас" — можно поставить другое ── */
+.about-img {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center;
+  display: block;
+  box-shadow: 0 0 60px rgba(232,168,56,0.08), 0 30px 80px rgba(0,0,0,0.5);
+}
+.about-img-frame {
+  position: absolute; inset: -1.2rem;
+  border: 1px solid var(--border); pointer-events: none;
+}
+.about-img-frame::before, .about-img-frame::after {
+  content: ''; position: absolute;
+  width: 20px; height: 20px; border-color: var(--gold); border-style: solid;
+}
+.about-img-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.about-img-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.about-text-col {}
+.section-eyebrow { font-size: var(--font-small); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: var(--font-h2); font-weight: 400;
+  line-height: 1.15; color: var(--cream); margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold-light); }
+.body-text { font-size: var(--font-body); line-height: 2; color: var(--text-muted); margin-bottom: 1rem; }
+
+.about-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.about-list-item { display: flex; gap: 1rem; align-items: flex-start; font-size: var(--font-body); line-height: 1.7; color: var(--text-muted); }
+.about-list-item::before { content: '◆'; color: var(--gold); font-size: 0.5rem; margin-top: 0.4rem; flex-shrink: 0; }
+
+.about-stats { display: flex; gap: 3rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: var(--gold); line-height: 1; }
+.stat-lbl { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+/* ═══════════════════════════════════════
+   ПРАЙС-ЛИСТ (ТОВАРЫ)
+   ═══════════════════════════════════════ */
+.products { padding: 7rem 5vw; position: relative; overflow: hidden; }
+.products-bg-text {
+  position: absolute; font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 22vw; color: rgba(232,168,56,0.025);
+  bottom: -3rem; right: -2rem; line-height: 1; user-select: none; pointer-events: none; white-space: nowrap;
+}
+.products-header { text-align: center; margin-bottom: 4rem; }
+.products-header .section-eyebrow { justify-content: center; }
+.products-header .section-eyebrow::before { display: none; }
+
+/* ═══════════════════════════════════════════════════════
+   СЕТКА ТОВАРОВ — Автоматически адаптируется под количество
+   ═══════════════════════════════════════════════════════ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+/* ── КАРТОЧКА ТОВАРА ── */
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden; cursor: pointer; position: relative;
+  transition: transform 0.4s cubic-bezier(.16,1,.3,1), border-color 0.3s, box-shadow 0.4s;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(232,168,56,0.06);
+}
+
+/* Фото товара */
+.product-photo {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-photo { transform: scale(1.03); }
+
+.product-photo-wrap { overflow: hidden; position: relative; }
+.product-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(15,10,6,0.6));
+}
+
+.product-info { padding: 1.4rem; }
+.product-name {
+  font-family: 'Playfair Display', serif; font-size: var(--font-h3);
+  font-weight: 400; color: var(--cream); margin-bottom: 0.3rem; line-height: 1.3;
+}
+.product-meta { display: flex; gap: 1rem; margin-bottom: 0.6rem; }
+.product-weight {
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border); display: inline-block;
+}
+.product-desc { font-size: 0.75rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 1.1rem; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  font-weight: 400; color: var(--gold); line-height: 1;
+}
+.product-price small { font-size: 0.6rem; font-family: 'Inter', sans-serif; color: var(--text-muted); }
+.btn-card {
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); background: none; border: 1px solid var(--gold);
+  padding: 0.45rem 1.1rem; cursor: pointer; font-family: 'Inter', sans-serif;
+  transition: all 0.3s;
+}
+.btn-card:hover { background: var(--gold); color: var(--bg-dark); }
+
+/* ═══════════════════════════════════════
+   КАК ЗАКАЗАТЬ
+   ═══════════════════════════════════════ */
+.process { padding: 8rem 5vw; }
+.process-inner { max-width: 1100px; margin: 0 auto; }
+.process-header { text-align: center; margin-bottom: 5rem; }
+
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; position: relative; }
+.steps::before {
+  content: ''; position: absolute;
+  top: 2.5rem; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.step { text-align: center; }
+.step-circle {
+  width: 5rem; height: 5rem; border-radius: 50%;
+  border: 1px solid var(--border-hover);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold);
+  margin: 0 auto 1.5rem; background: var(--bg-dark); position: relative; z-index: 1;
+}
+.step-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.6rem; }
+.step-text { font-size: 0.73rem; line-height: 1.8; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════
+   КОНТАКТЫ
+   ═══════════════════════════════════════ */
+.contacts { padding: 7rem 5vw; }
+.contacts-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+}
+.contact-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+
+/* ── ИЗМЕНИТЬ: Ссылки на контакты ── */
+.contact-card {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.3rem 1.8rem; border: 1px solid var(--border);
+  text-decoration: none; color: var(--cream);
+  transition: all 0.3s; background: var(--bg-card);
+}
+.contact-card:hover { border-color: var(--gold); background: rgba(232,168,56,0.06); }
+.contact-icon { font-size: 1.5rem; }
+.contact-lbl { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+.contact-val { font-size: 0.92rem; }
+
+.form-wrap {}
+.form-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--cream); font-weight: 400; margin-bottom: 1.5rem; }
+.form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.form input, .form textarea {
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 0.9rem 1.2rem; color: var(--cream);
+  font-family: 'Inter', sans-serif; font-size: var(--font-body);
+  outline: none; transition: border-color 0.3s; resize: none; width: 100%;
+}
+.form input:focus, .form textarea:focus { border-color: var(--gold); }
+.form input::placeholder, .form textarea::placeholder { color: rgba(253,246,232,0.22); }
+.form textarea { height: 120px; }
+.form-submit {
+  padding: 1rem; background: var(--gold); border: none; color: var(--bg-dark);
+  font-family: 'Inter', sans-serif; font-size: var(--font-small);
+  letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500;
+  cursor: pointer; transition: all 0.3s;
+}
+.form-submit:hover { background: var(--gold-light); }
+
+/* ═══════════════════════════════════════
+   ПОДВАЛ
+   ═══════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0,0,0,0.3);
+}
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); }
+.footer-brand small { display: block; font-family: 'Inter', sans-serif; font-size: 0.5rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.2rem; }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 0.6rem; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════
+   АНИМАЦИИ
+   ═══════════════════════════════════════ */
+@keyframes fadeUp  { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+@keyframes ticker  { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ═══════════════════════════════════════
+   АДАПТИВНОСТЬ
+   ═══════════════════════════════════════ */
+@media(max-width:1024px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-photo-wrap { max-width: 320px; margin: 0 auto; }
+  .hero-desc { margin: 0 auto 2rem; }
+  .hero-chips { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .about { grid-template-columns: 1fr; gap: 4rem; }
+}
+@media(max-width:768px) {
+  nav { padding: 1rem 5vw; }
+  .nav-links { display: none; }
+  .hero { padding-top: 4rem; gap: 2rem; }
+  .products-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+  .contacts-inner { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .about-stats { gap: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media(max-width:480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────────────
+     ФОН (анимированные свечения)
+     ────────────────────────────────────── -->
+<div class="bg-canvas" aria-hidden="true">
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     НАВИГАЦИЯ
+     ══════════════════════════════════════ -->
+<nav>
+  <!-- ИЗМЕНИТЬ: название в шапке -->
+  <a href="#" class="nav-brand">bugulma-disert<span>кондитер Елена · бугульма</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Прайс-лист</a></li>
+    <li><a href="#process">Как заказать</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <!-- ИЗМЕНИТЬ: ссылка на Telegram -->
+  <a href="https://t.me/ElenaKo198102" target="_blank" class="nav-cta">✈ Telegram</a>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO — ГЛАВНЫЙ ЭКРАН
+     ══════════════════════════════════════ -->
+<section class="hero">
+
+  <div class="hero-content">
+    <!-- ИЗМЕНИТЬ: подпись над заголовком -->
+    <div class="hero-eyebrow">Авторская кондитерская · Бугульма</div>
+
+    <!-- ИЗМЕНИТЬ: главный заголовок -->
+    <h1 class="hero-title">
+      Создайте праздник
+      <span class="accent">с идеальным тортом!</span>
+    </h1>
+
+    <!-- ИЗМЕНИТЬ: описание -->
+    <p class="hero-desc">
+      Я, кондитер Елена, создаю бенто-тортики и торты для чаепития, дней рождения и корпоративных мероприятий. Каждое изделие — ручная работа с любовью к деталям. Работаю на натуральных продуктах.
+    </p>
+
+    <div class="hero-chips">
+      <span class="chip">🌿 Натуральные продукты</span>
+      <span class="chip">⏱ Заказ за 3–7 дней</span>
+      <span class="chip">🤝 Ручная работа</span>
+      <span class="chip">🎂 Бенто и торты</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#contacts" class="btn-primary">Заказать торт</a>
+      <a href="#products" class="btn-link">Смотреть прайс-лист</a>
+    </div>
+  </div>
+
+  <!-- Фото кондитера -->
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-ring"></div>
+    <div class="hero-photo-ring-2"></div>
+    <!--
+      ИЗМЕНИТЬ: фото кондитера
+      Чтобы поменять фото — замените значение src="" на другую ссылку
+    -->
+    <img
+      class="hero-photo"
+      src="https://avatars.mds.yandex.net/get-maps-adv-crm/3888992/2a0000019da6396b5c949564d172f2225302/orig"
+      alt="Кондитер Елена"
+      loading="eager"
+    />
+    <!-- ИЗМЕНИТЬ: значок-бейдж -->
+    <div class="hero-photo-badge">
+      <span class="num">20+</span>
+      <span class="lbl">видов десертов</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════
+     БЕГУЩАЯ СТРОКА
+     ══════════════════════════════════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- ИЗМЕНИТЬ: текст строки (дублировать для бесшовной анимации) -->
+    <span class="ticker-item">Бенто-тортики <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Торты на день рождения <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Свадебные торты <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Корпоративные заказы <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Медовик <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Меренговый рулет <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Торт Прага <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Натуральные ингредиенты <span class="ticker-sep">◆</span></span>
+    <!-- Дубликат для плавности -->
+    <span class="ticker-item">Бенто-тортики <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Торты на день рождения <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Свадебные торты <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Корпоративные заказы <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Медовик <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Меренговый рулет <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Торт Прага <span class="ticker-sep">◆</span></span>
+    <span class="ticker-item">Натуральные ингредиенты <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     О КОНДИТЕРЕ
+     ══════════════════════════════════════ -->
+<section class="about">
+  <div class="about-img-col reveal">
+    <div class="about-img-frame"></div>
+    <!--
+      ИЗМЕНИТЬ: фото в секции "О нас"
+      Можно поставить то же фото, что и в hero, или другое
+    -->
+    <img
+      class="about-img"
+      src="https://avatars.mds.yandex.net/get-maps-adv-crm/4034578/2a0000019d9a719249fab3854957cd790622/orig"
+      alt="Наши услуги"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="reveal reveal-delay-1">
+    <!-- ИЗМЕНИТЬ: секция О нас -->
+    <div class="section-eyebrow">Обо мне</div>
+    <h2 class="section-title">Кондитер <em>Елена</em><br>— ручная работа<br>с душой</h2>
+    <p class="body-text">Торты на заказ — это вкус, качество и атмосфера праздника. Каждое изделие создаётся вручную с любовью к деталям. Работаю только на натуральных продуктах.</p>
+    <p class="body-text">Торт — это тот самый повод собрать всех за одним столом, отложить телефоны и просто поговорить по душам за чашкой чая.</p>
+
+    <!-- ИЗМЕНИТЬ: список услуг -->
+    <div class="about-list">
+      <div class="about-list-item">Бенто-тортики — идеальный подарок или дополнение к чаепитию</div>
+      <div class="about-list-item">Торты на дни рождения — радость в каждом кусочке</div>
+      <div class="about-list-item">Торты на корпоративы — яркие краски в рабочее мероприятие</div>
+      <div class="about-list-item">Торты к семейным застольям — повод собраться вместе</div>
+    </div>
+
+    <!-- ИЗМЕНИТЬ: статистика -->
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-lbl">Видов десертов</div>
+      </div>
+      <div>
+        <div class="stat-num">3–7</div>
+        <div class="stat-lbl">Дней на заказ</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Натуральный состав</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     ПРАЙС-ЛИСТ
+     ══════════════════════════════════════ -->
+<section class="products" id="products">
+  <div class="products-bg-text">торты</div>
+
+  <div class="products-header reveal">
+    <div class="section-eyebrow">Прайс-лист</div>
+    <h2 class="section-title">Наши <em>десерты</em></h2>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════
+       КАК ДОБАВИТЬ НОВЫЙ ТОВАР:
+       Скопируйте блок от "НАЧАЛО ТОВАРА" до "КОНЕЦ ТОВАРА"
+       и вставьте ниже. Замените:
+       - src=""         → ссылка на фото
+       - alt=""         → название для фото
+       - .product-name  → название торта
+       - .product-weight→ вес
+       - .product-desc  → описание
+       - .product-price → цена
+       ════════════════════════════════════════════════════════ -->
+
+  <div class="products-grid">
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 1 ─────────── -->
+    <div class="product-card reveal">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35917df192ac3e72cf4c303/orig"
+          alt="Шоколадный кекс" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Шоколадный кекс</h3>
+        <div class="product-meta">
+          <span class="product-weight">1000 гр</span>
+        </div>
+        <p class="product-desc">Шоколадный бисквит с орехами (можно добавить сухофрукты). Декор: малиновый ганаш и свежая малина — ягода на ваш выбор.</p>
+        <div class="product-footer">
+          <div class="product-price">1 800 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 1 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 2 ─────────── -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35961db709187625b8a93a9/orig"
+          alt="Карамельный медовик" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Карамельный медовик с орешками</h3>
+        <div class="product-meta">
+          <span class="product-weight">1300 гр</span>
+        </div>
+        <p class="product-desc">Медово-карамельные коржи, нежный сметанный крем и карамелизированные орехи. Декор: клубничный ганаш и ароматная клубника.</p>
+        <div class="product-footer">
+          <div class="product-price">1 600 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 2 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 3 ─────────── -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35be53d0a7e00b608e95901/orig"
+          alt="Меренговый рулет" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Меренговый рулет</h3>
+        <div class="product-meta">
+          <span class="product-weight">1000 гр</span>
+        </div>
+        <p class="product-desc">Воздушный меренговый корж-суфле, ягодная начинка на выбор, нежнейший крем-муслин или крем-чиз, свежие ягоды.</p>
+        <div class="product-footer">
+          <div class="product-price">1 500 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 3 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 4 ─────────── -->
+    <div class="product-card reveal">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35813bd7b6060f279b62e87/orig"
+          alt="Торт Прага" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Торт Прага</h3>
+        <div class="product-meta">
+          <span class="product-weight">1400 гр</span>
+        </div>
+        <p class="product-desc">Шоколадный шифоновый бисквит, шоколадный крем для начинки и крем-чиз на тёмном шоколаде для покрытия.</p>
+        <div class="product-footer">
+          <div class="product-price">2 100 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 4 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 5 ─────────── -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/4034578/2a0000019daf93e639402b0939dcd38b34e0/orig"
+          alt="Торт Банан карамель" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Торт Банан карамель</h3>
+        <div class="product-meta">
+          <span class="product-weight">2300 гр</span>
+        </div>
+        <p class="product-desc">Молочный бисквит, домашняя карамель с бананом и воздушный крем-чиз на сливках.</p>
+        <div class="product-footer">
+          <div class="product-price">2 600 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 5 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 6 ─────────── -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35a77e6fff0c85014c8acba/orig"
+          alt="Торт Малиновая девочка" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Торт Малиновая девочка</h3>
+        <div class="product-meta">
+          <span class="product-weight">2000 гр</span>
+        </div>
+        <p class="product-desc">Бисквит на сгущённом молоке, малиновый крем-чиз и малиновая начинка.</p>
+        <div class="product-footer">
+          <div class="product-price">3 500 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 6 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 7 ─────────── -->
+    <div class="product-card reveal">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc35a44f0014cb232843b4ddc/orig"
+          alt="Бенто медовик открытый" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Открытый Бенто медовик</h3>
+        <div class="product-meta">
+          <span class="product-weight">280 гр</span>
+        </div>
+        <p class="product-desc">Ароматные медовые коржи, ягодная начинка на выбор и воздушный крем-чиз.</p>
+        <div class="product-footer">
+          <div class="product-price">500 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 7 ─────────── -->
+
+    <!-- ─────────── НАЧАЛО ТОВАРА 8 ─────────── -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="https://avatars.mds.yandex.net/get-maps-adv-crm/3927175/2a0000019c8fc359b558f53c42afee9f2406/orig"
+          alt="Бенто молочный шоколадный ломтик" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Бенто «Молочный шоколадный ломтик»</h3>
+        <div class="product-meta">
+          <span class="product-weight">480 гр</span>
+        </div>
+        <p class="product-desc">Шоколадный шифоновый бисквит с молочной пропиткой, нежнейший крем на белом шоколаде.</p>
+        <div class="product-footer">
+          <div class="product-price">1 200 ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────── КОНЕЦ ТОВАРА 8 ─────────── -->
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  ТОВАРЫ 9–20: ДОБАВЬТЕ ЗДЕСЬ                                ║
+    ║  Скопируйте шаблон ниже и заполните данные:                 ║
+    ╚══════════════════════════════════════════════════════════════╝
+
+    <div class="product-card reveal">
+      <div class="product-photo-wrap">
+        <img class="product-photo"
+          src="ВСТАВЬТЕ_ССЫЛКУ_НА_ФОТО"
+          alt="НАЗВАНИЕ ТОРТА" loading="lazy">
+        <div class="product-photo-overlay"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">НАЗВАНИЕ ТОРТА</h3>
+        <div class="product-meta">
+          <span class="product-weight">ВЕС гр</span>
+        </div>
+        <p class="product-desc">ОПИСАНИЕ ТОРТА.</p>
+        <div class="product-footer">
+          <div class="product-price">ЦЕНА ₽ <small>/ изделие</small></div>
+          <button class="btn-card" onclick="scrollToContacts()">Заказать</button>
+        </div>
+      </div>
+    </div>
+
+    -->
+
+  </div><!-- /products-grid -->
+</section>
+
+
+<!-- ══════════════════════════════════════
+     КАК ЗАКАЗАТЬ
+     ══════════════════════════════════════ -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;"><span style="width:20px;height:1px;background:var(--gold);display:inline-block;margin-right:.5rem;"></span>Как заказать</div>
+      <h2 class="section-title">Просто и <em>вкусно</em></h2>
+    </div>
+    <div class="steps">
+      <!-- ИЗМЕНИТЬ: шаги -->
+      <div class="step reveal">
+        <div class="step-circle">01</div>
+        <h3 class="step-title">Выберите торт</h3>
+        <p class="step-text">Выберите десерт из прайс-листа или опишите свою идею — воплотим.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-circle">02</div>
+        <h3 class="step-title">Напишите в Telegram</h3>
+        <p class="step-text">Обсудим детали, вкусы, размер и дату. Ответим быстро.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-circle">03</div>
+        <h3 class="step-title">Подтвердите заказ</h3>
+        <p class="step-text">Принимаю заказы за 3–7 дней. Подтверждение после предоплаты.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-circle">04</div>
+        <h3 class="step-title">Заберите торт</h3>
+        <p class="step-text">Самовывоз в Бугульме. Свежий торт ручной работы ждёт!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     КОНТАКТЫ
+     ══════════════════════════════════════ -->
+<section class="contacts" id="contacts">
+  <div class="contacts-inner">
+
+    <div class="reveal">
+      <div class="section-eyebrow">Контакты</div>
+      <h2 class="section-title">Свяжитесь <em>со мной</em></h2>
+      <p class="body-text">Напишите в Telegram или MAX — с радостью обсужу ваш заказ и помогу выбрать идеальный десерт.</p>
+
+      <!-- ИЗМЕНИТЬ: контактные ссылки -->
+      <div class="contact-cards">
+        <a href="https://t.me/ElenaKo198102" target="_blank" class="contact-card">
+          <span class="contact-icon">✈</span>
+          <div>
+            <div class="contact-lbl">Telegram</div>
+            <div class="contact-val">@ElenaKo198102</div>
+          </div>
+        </a>
+        <a href="https://max.ru/u/f9LHodD0cOLTVrJmYWH1R0OEmfRjcUJLB8rdMbf5r-XVOJAhkVRK7uwfXEQ" target="_blank" class="contact-card">
+          <span class="contact-icon">💬</span>
+          <div>
+            <div class="contact-lbl">MAX</div>
+            <div class="contact-val">Написать в MAX</div>
+          </div>
+        </a>
+        <!-- ИЗМЕНИТЬ: город/адрес -->
+        <div class="contact-card" style="cursor:default;">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-lbl">Город</div>
+            <div class="contact-val">Бугульма, Татарстан</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ФОРМА ЗАЯВКИ -->
+    <div class="form-wrap reveal reveal-delay-1">
+      <h3 class="form-title">Оставить заявку</h3>
+      <!-- ИЗМЕНИТЬ: поля формы -->
+      <div class="form">
+        <div class="form-row">
+          <input type="text" placeholder="Ваше имя" id="f-name">
+          <input type="tel" placeholder="Номер телефона" id="f-phone">
+        </div>
+        <input type="text" placeholder="Какой торт вас интересует?" id="f-cake">
+        <textarea placeholder="Дата, пожелания по оформлению, вес..." id="f-msg"></textarea>
+        <button class="form-submit" onclick="handleSubmit(this)">Отправить заявку</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     ПОДВАЛ
+     ══════════════════════════════════════ -->
+<footer>
+  <!-- ИЗМЕНИТЬ: название в подвале -->
+  <div class="footer-brand">bugulma-disert<small>кондитер Елена · Бугульма</small></div>
+  <ul class="footer-links">
+    <li><a href="#products">Прайс-лист</a></li>
+    <li><a href="#process">Как заказать</a></li>
+    <li><a href="https://t.me/ElenaKo198102" target="_blank">Telegram</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <!-- ИЗМЕНИТЬ: год и имя -->
+  <span class="footer-copy">© 2024 Кондитер Елена</span>
+</footer>
+
+
+<script>
+/* ══════════════════════════════════════
+   СКРИПТЫ (не рекомендуется менять)
+   ══════════════════════════════════════ */
+
+// Анимация появления при прокрутке
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Прокрутка к форме
+function scrollToContacts() {
+  document.querySelector('#contacts').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Отправка формы (заглушка — замените на реальную отправку если нужно)
+function handleSubmit(btn) {
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  if (!name || !phone) {
+    btn.textContent = '⚠ Заполните имя и телефон';
+    btn.style.background = '#8b4513';
+    setTimeout(() => { btn.textContent = 'Отправить заявку'; btn.style.background = ''; }, 2000);
+    return;
+  }
+  btn.textContent = '✓ Заявка отправлена!';
+  btn.style.background = '#4a7c4a';
+  // Здесь можно добавить реальную отправку (fetch/axios)
+  setTimeout(() => { btn.textContent = 'Отправить заявку'; btn.style.background = ''; }, 3500);
+}
+</script>
+</body>
+</html>
